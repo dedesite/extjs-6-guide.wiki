@@ -1,5 +1,3 @@
-# Étape 1 : Comprendre les containers et les layouts
-
 ## Ajouter un joli titre et un menu
 
 Sencha Cmd nous a créé une application minimaliste. C'est bien car cela évite de
