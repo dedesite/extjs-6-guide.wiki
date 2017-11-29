@@ -1,0 +1,225 @@
+# Étape 1 : Comprendre les containers et les layouts
+
+## Ajouter un joli titre et un menu
+
+Sencha Cmd nous a créé une application minimaliste. C'est bien car cela évite de
+commencer avec trop de fichier et permet de faire ce que l'on veut par la suite,
+mais bon on va pas bien loin avec ça.
+
+La première chose à faire c'est de créer une classe qui dérive de
+`Ext.Application` afin de spécifier le fonctionnement de notre application.
+
+Vous allez donc créer un dossier `app` dans lequel on mettra tous les fichiers
+relatif à notre application. C'est une convention en ext car il est possible de
+découper l'application en `packages` et dans ce cas là on aurait aussi un
+dossier du même nom.
+
+Créer ensuite un fichier `Application.js` dedans et mettez ce contenu :
+
+```js
+"use strict";
+
+Ext.define("App.Application", {
+	extend: "Ext.app.Application",
+
+	name: "App",
+
+	requires: ["App.*"],
+	launch() {
+		Ext.Viewport.add({
+			xtype: "panel",
+			header: {
+				title: "La maison autonome"
+			},
+			html: "Hello World!",
+			padding: 20,
+			items: [
+				{
+					xtype: "toolbar",
+					docked: "left",
+					items: [
+						{
+							xtype: "button",
+							text: "Soleil"
+						}
+					]
+				}
+			]
+		});
+	}
+});
+```
+
+Ouvrez votre navigateur... ça a tout de suite plus de gueule non ?
+
+Décorticons un peu ce code ligne par ligne.
+
+`"use strict";`
+
+C'est une directive spéciale qui permet de préciser au navigateur que l'on veut
+executer notre code javascript en mode "strict", ce qui permet au navigateur de
+faire des optimisations et empêche l'utilisation de fonctions aujourd'hui
+considérées comme dangeureuses, genre `eval`.
+
+```
+Ext.define("App.Application", {
+	extend: "Ext.app.Application",
+```
+
+`Ext.define` est la manière de définir une classe en ExtJs. Et oui, bien que le
+mot clé `class` est arrivé il y a de cela quelques temps dans le monde Js, Ext
+était là bien avant et ils ont créé leur propre implémentation de la
+programmation orientée objet. C'était d'ailleurs très souvent le cas à l'époque.
+
+On lui passe un objet qui contient les différentes propriétés et méthodes de la
+classe ainsi que certaines configuration nécessaire à la création de la classe.
+L'attribut `extend` par exemple permet de préciser la classe mère (plus d'info
+[ici](http://docs.sencha.com/extjs/6.5.2/modern/Ext.html#method-define)).
+
+Ils ont aussi inventé leur propre système de module car cette fonctionnalité est
+[très récente](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#Browser_compatibility).
+
+Pour Ext 7, Sencha souhaite évoluer vers un modèle objet plus standard et
+utiliser les modules ES6 (plus d'info
+[ici](https://www.sencha.com/blog/ext-js-and-es201567-modernizing-the-ext-js-class-system/)).
+
+`name: "App",`
+
+Bon c'est le nom de votre application...
+
+`requires: ["App.*"],`
+
+Comme je vous le disais, Ext a développé son propre système de module et pour
+pouvoir faire appel à des classes provenant d'autres fichier, on utilise
+l'attribut `requires` auquel on passe le nom complet (namespace compris) des
+classes que l'on veut utiliser.
+
+Pour éviter d'avoir à le mettre chaque fois, on requiert toutes les classes du
+namespace `App`. C'est un peu bourrin et sûrement que si vous voulez faire les
+choses proprement, vous préférerez définir pour chaque classe quelles sont ses
+dépendances, mais ça fonctionne bien et c'est ce qui est fait dans
+[l'application d'exemple de ExtJs](https://github.com/sencha-extjs-examples/Coworkee).
+Elle est censée montrer les bonnes pratiques alors j'ai fais pareil :).
+
+`launch() {`
+
+C'est la méthode appelé au moment où tous les élements de l'application (code,
+images, etc.) ont été chargé, c'est généralement là qu'on créer notre vue
+principale.
+
+`Ext.Viewport.add({`
+
+Le `Viewport` est une classe spéciale d'ExtJs qui est le `Container` principal
+de toute l'application. Il prend automatiquement toute la place disponible sur
+la page et peu contenir d'autres éléments.
+
+La méthode `add` permet justement de rajouter des éléments à ce `Container`.
+
+Un `Container`, comme son nom l'indique, est un élément qui contient d'autres
+éléments. Cela peut être d'autres `Container` ou des composants graphiques comme
+les boutons, les grilles et autre composants qui s'affichent à l'écran.
+
+Un `Container` permet de définir la manière dont les éléments graphiques vont
+être agencés, ExtJs utilise le terme de `layout`.
+
+Il y a plusieurs type de `layout`, nous allons y revenir bientôt, celui du
+ViewPort est le layout `card` par défaut, cela signifie qu'il peut contenir
+plusieurs éléments, mais qu'un seul sera affiché en même temps.
+
+```js
+{
+	xtype: "panel",
+	header: {
+		title: "La maison autonome"
+	},
+	html: "Hello World!",
+	padding: 20,
+	items: [
+		{
+			xtype: "toolbar",
+			docked: "left",
+			items: [
+				{
+					xtype: "button",
+					text: "Soleil"
+				}
+			]
+		}
+	]
+}
+```
+
+Ici, on décrit le contenu de notre `ViewPort`.
+
+On veut créer un `Panel`, qui est un autre type de `Container`, qui a la
+particularité d'avoir un `header` qui est un élément graphique qui se
+positionnera directement en haut de notre page avec un style qui va bien.
+
+C'est exactement ce qu'il nous faut pour le `header` de notre application.
+
+Ensuite, on précise le contenu `html` de notre panel, un padding (c'est une des
+rares propriété CSS que l'on défini dans la description d'un objet en ExtJs), et
+enfin les `items`.
+
+Ce sont les éléments que contient un `Container`. Ici, on précise que l'on veut
+une toolbar qui s'affichera sur la gauche et on précise son contenu, un bouton
+avec comme texte "Soleil".
+
+Jusqu'ici c'est pas trop compliqué ? :)
+
+Note 1 : On aurait pu créer la toolbar comme ça aussi, mais j'ai pensé que
+c'était plus pédagogique de décomposer sa création
+
+```js
+lbar: [
+	{
+		xtype: "button",
+		text: "Soleil"
+	}
+];
+```
+
+Note 2 : Le `xtype` est le type d'élément que l'on veut créer, il est utilisé
+comme un raccourci permettant d'éviter d'écrire `Ext.Panel` par exemple.
+
+Note 3 : ExtJs utilise principalement un système de notation que l'on dit
+"déclaratif", c'est à dire que l'on défini des objets et les interfaces via une
+description (contenue dans un objet javascript) plutôt qu'en appelant
+directement les fonctions de l'API ExtJs.
+
+Cela à l'avantage de devoir écrire moins de code et de se concentrer sur les
+données qui change.
+
+En revanche, l'inconvénient est qu'il est souvent plus difficile de trouver
+quand on fait une erreur dans la déclaration (mauvais nommage par exemple) que
+quand on fait une erreur dans l'appel d'une fonction de l'API. Dans le premier
+cas, il y a de forte chance qu'aucune erreur Js soit remontée et qu'on se
+retrouve simplement avec une page blanche. Dans le second cas, on aura forcément
+une erreur js si la fonction que l'on cherche a appeler n'existe pas par
+exemple.
+
+Autre inconvénient, quand on a des interface graphiques complexes avec beaucoup
+d'interaction et des configuration particulières, le code source devient vite
+illisible. Puis si on veut rajouter des éléments à un gros `Container` ou
+changer la hiérarchie, c'est pas évident sans tout faire péter...
+
+## Faire joujou avec les layouts
+
+Comme je l'ai dis, ExtJs agence ses éléments en fonction d'un `layout` qui est
+défini dans un `Container`.
+
+C'est la grosse différence de ExtJs par rapport aux autres frameworks Js actuels
+(React, Angular...) qui se basent sur du Html et du Css pour faire la mise en
+page. On pourrait se risquer à une analogie en disant que les `Container` sont
+des `<div>` et le `layout` serait les styles `css` appliqués aux `<div>`.
+
+C'est une manière de faire peu commune dans le Web qui est plus héritée des
+frameworks applicatifs comme Swing (Java), ou Qt (C++). Cela permet de
+s'affranchir de tout un tas de souci lié au html et au css mais rend l'inclusion
+d'éléments Extjs un peu complexe dans un site internet classique.
+
+Ca tombe bien ExtJs est plutôt fait pour créer des applications métiers plein
+écran. Ca n'aurait pas de sens de coder un blog ou site vitrine avec.
+
+Ca a aussi le désavantage de rendre le DOM plus complexe car ExtJs crée plus de
+`<div>` que qu'un développeur web le ferai manuellement.
