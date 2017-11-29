@@ -16,3 +16,5 @@ J'ai aussi décidé d'utiliser l'outil de formatage de code [prettier](https://p
 ## A propos de ESLint
 
 [ESLint](https://eslint.org/) est un outil très répandu dans la communauté JavaScript. Il permet de détecter (et parfois corriger) les éventuelles erreurs de styles ou de programmation ainsi que les mauvaises utilisations du langage. C'est un réel atout pour garder un code consistant.
+
+Je l'ai configurer en mode "ES6".
