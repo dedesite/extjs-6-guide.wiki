@@ -59,7 +59,7 @@ executer notre code javascript en mode "strict", ce qui permet au navigateur de
 faire des optimisations et empêche l'utilisation de fonctions aujourd'hui
 considérées comme dangeureuses, genre `eval`.
 
-```
+```js
 Ext.define("App.Application", {
 	extend: "Ext.app.Application",
 ```
