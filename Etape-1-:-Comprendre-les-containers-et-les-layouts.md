@@ -54,12 +54,18 @@ Ouvrez votre navigateur... ça a tout de suite plus de gueule non ?
 
 Décorticons ce code ligne par ligne.
 
-### `"use strict";`
+### Use strict
+
+`"use strict";`
 
 C'est une directive spéciale qui permet de préciser au navigateur que l'on veut
 executer notre code javascript en mode "strict", ce qui permet au navigateur de
 faire des optimisations et empêche l'utilisation de fonctions aujourd'hui
 considérées comme dangeureuses, genre `eval`.
+Tout code javascript récent devrait être écrit en mode strict (ou en utilisant les modules ES6 qui sont en [mode strict par défaut](http://exploringjs.com/es6/ch_modules.html#_browsers-scripts-versus-modules)).
+Plus d'info sur le mode strict sur [le site MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
+
+### Le modèle objet ExtJs
 
 ```js
 Ext.define("App.Application", {
@@ -69,19 +75,21 @@ Ext.define("App.Application", {
 `Ext.define` est la manière de définir une classe en ExtJs. Et oui, bien que le
 mot clé `class` est arrivé il y a de cela quelques temps dans le monde Js, Ext
 était là bien avant et ils ont créé leur propre implémentation de la
-programmation orientée objet. C'était d'ailleurs très souvent le cas à l'époque.
+programmation orientée objet. C'était d'ailleurs très souvent le cas à l'époque et ça l'est encore pour pas mal de frameworks ([emberjs par exemple](https://guides.emberjs.com/v2.16.0/object-model/classes-and-instances/#toc_defining-classes)).
 
-On lui passe un objet qui contient les différentes propriétés et méthodes de la
-classe ainsi que certaines configuration nécessaire à la création de la classe.
+On lui passe une déclaration (sous forme d'un objet javascript) qui contient les différentes propriétés et méthodes de la
+classe ainsi que certaines configurations nécessaires à la création de la classe.
 L'attribut `extend` par exemple permet de préciser la classe mère (plus d'info
 [ici](http://docs.sencha.com/extjs/6.5.2/modern/Ext.html#method-define)).
 
-Ils ont aussi inventé leur propre système de module car cette fonctionnalité est
+Ils ont aussi inventé leur propre système de module car, bien que cette fonctionnalité existe nativement en javascript, elle est 
 [très récente](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#Browser_compatibility).
 
 Pour Ext 7, Sencha souhaite évoluer vers un modèle objet plus standard et
 utiliser les modules ES6 (plus d'info
-[ici](https://www.sencha.com/blog/ext-js-and-es201567-modernizing-the-ext-js-class-system/)).
+[sur le blog de Sencha](https://www.sencha.com/blog/ext-js-and-es201567-modernizing-the-ext-js-class-system/)).
+
+## Autres paramètres
 
 `name: "App",`
 
@@ -106,6 +114,8 @@ Elle est censée montrer les bonnes pratiques alors j'ai fais pareil :).
 C'est la méthode appelé au moment où tous les élements de l'application (code,
 images, etc.) ont été chargé, c'est généralement là qu'on créer notre vue
 principale.
+
+## La création de l'interface
 
 `Ext.Viewport.add({`
 
@@ -149,7 +159,7 @@ plusieurs éléments, mais qu'un seul sera affiché en même temps.
 }
 ```
 
-Ici, on décrit le contenu de notre `ViewPort`.
+Ici, on décrit le contenu de notre `ViewPort` (voir plus bas pour l'explication de cette notation).
 
 On veut créer un `Panel`, qui est un autre type de `Container`, qui a la
 particularité d'avoir un `header` qui est un élément graphique qui se
@@ -182,13 +192,37 @@ lbar: [
 Note 2 : Le `xtype` est le type d'élément que l'on veut créer, il est utilisé
 comme un raccourci permettant d'éviter d'écrire `Ext.Panel` par exemple.
 
-Note 3 : ExtJs utilise principalement un système de notation que l'on dit
+## A propos du système "déclaratif"
+
+ExtJs utilise principalement un système de notation que l'on dit
 "déclaratif", c'est à dire que l'on défini des objets et les interfaces via une
 description (contenue dans un objet javascript) plutôt qu'en appelant
 directement les fonctions de l'API ExtJs.
 
+On pourrait très bien écrire cette interface de cette manière, mais ce n'est pas une pratique répandue :
+```js
+const button = Ext.create('Ext.Button', {
+    text: "Soleil"
+});
+
+const toolbar = Ext.create('Ext.Toolbar', {
+    docked: "left",
+    items: [button]
+});
+
+const mainPanel = Ext.create('Ext.panel.Panel', {
+    title: 'La maison autonome',
+    html: 'Hello World!',
+    items: [toolbar]
+});
+
+Ext.Viewport.add(mainPanel);
+```
+
+Avouez que c'est moins lisible !
+
 Cela à l'avantage de devoir écrire moins de code et de se concentrer sur les
-données qui change.
+données qui changent.
 
 En revanche, l'inconvénient est qu'il est souvent plus difficile de trouver
 quand on fait une erreur dans la déclaration (mauvais nommage par exemple) que
