@@ -50,9 +50,11 @@ Ext.define("App.Application", {
 
 Ouvrez votre navigateur... ça a tout de suite plus de gueule non ?
 
-Décorticons un peu ce code ligne par ligne.
+## Explication du code 
 
-`"use strict";`
+Décorticons ce code ligne par ligne.
+
+### `"use strict";`
 
 C'est une directive spéciale qui permet de préciser au navigateur que l'on veut
 executer notre code javascript en mode "strict", ce qui permet au navigateur de
@@ -201,7 +203,7 @@ d'interaction et des configuration particulières, le code source devient vite
 illisible. Puis si on veut rajouter des éléments à un gros `Container` ou
 changer la hiérarchie, c'est pas évident sans tout faire péter...
 
-## Faire joujou avec les layouts
+## A propos des layouts
 
 Comme je l'ai dis, ExtJs agence ses éléments en fonction d'un `layout` qui est
 défini dans un `Container`.
@@ -213,7 +215,7 @@ des `<div>` et le `layout` serait les styles `css` appliqués aux `<div>`.
 
 C'est une manière de faire peu commune dans le Web qui est plus héritée des
 frameworks applicatifs comme Swing (Java), ou Qt (C++). Cela permet de
-s'affranchir de tout un tas de souci lié au html et au css mais rend l'inclusion
+s'affranchir de tout un tas de soucis liés au html et au css mais rend l'inclusion
 d'éléments Extjs un peu complexe dans un site internet classique.
 
 Ca tombe bien ExtJs est plutôt fait pour créer des applications métiers plein
