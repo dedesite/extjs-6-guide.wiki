@@ -288,3 +288,12 @@ store: {
   type: "devices"
 }
 ```
+
+Pour créer un bouton avec un icone (voir [ici](http://fontawesome.io/cheatsheet/) pour la liste des icones) : 
+```js
+{
+  xtype: "button",
+  iconCls: "x-fa fa-plus",
+  text: "Ajouter"
+}
+```
