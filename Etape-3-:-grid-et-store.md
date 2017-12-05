@@ -280,5 +280,11 @@ Ext.define("App.store.Devices", {
     }
   ]
 });
+```
 
+Modifier `app/view/AdminPanel` de la sorte : 
+```js
+store: {
+  type: "devices"
+}
 ```
