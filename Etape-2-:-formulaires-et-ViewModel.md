@@ -52,7 +52,7 @@ changera de valeur.
 ### Les `formulas`
 
 La syntaxe des formulas est pas des plus évidentes et j'invite à lire les guides
-d'architecture [View Models & bindings](http://docs.sencha.com/extjs/6.5.2/guides/application_architecture/view_models_data_binding.html) et [View Model internals](file:///home/dede/Projects/Formations/ExtJS/docs/extjs/6.5.2/guides/application_architecture/view_model_internals.html) pour
+d'architecture [View Models & bindings](http://docs.sencha.com/extjs/6.5.2/guides/application_architecture/view_models_data_binding.html) et [View Model internals](http://docs.sencha.com/extjs/6.5.2/guides/application_architecture/view_model_internals.html) pour
 comprendre un peu plus de quoi il retourne. C'est assez obscure au début, puis
 après ça fait sens, même si c'est pas génial comme syntaxe...
 
