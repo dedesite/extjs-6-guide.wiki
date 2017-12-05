@@ -1,0 +1,88 @@
+## Intro
+
+Les graphiques (`charts`) ne sont pas inclus par défaut dans les projets ExtJs, il faut donc les rajouter en dépendance.
+
+Pour faire cela, modifiez le fichier `app.json` : 
+```js
+"requires": ["font-awesome", "charts"],
+```
+
+Puis relancez le `sencha app watch`
+
+## Graphique de production des panneaux photovoltaïques
+
+### Un nouveau panel
+
+On veut pouvoir afficher de manière graphique la production mois par mois d'un panneau photovoltaïque en fonction de sa localisation.
+
+Pour cela, on va rajouter une entrée de menu ainsi qu'une nouvelle vue qu'on va créer dans le fichier `app/view/SolarChart.js`.
+
+Pour l'instant, on ne met rien dans ce fichier à part les dépendances spécifiques aux graphiques.
+
+```js
+Ext.define("App.view.SolarChart", {
+  extend: "Ext.Panel",
+  xtype: "solarchart",
+  requires: [
+    "Ext.chart.CartesianChart",
+    "Ext.chart.series.Bar",
+    "Ext.chart.axis.Numeric",
+    "Ext.chart.axis.Category"
+  ],
+  html: "Coucou"
+});
+```
+
+Modifiez le fichier `ViewPortController` pour gérer la navigation vers cette nouvelle vue.
+
+### Avec un graphique c'est mieux
+
+On va créer un premier graphique "en baton" (type `bar` en ExtJs) avec des données simplifiées dans un premier temps.
+
+Modifier le fichier `app/view/SolarChart.js` de la sorte : 
+```js
+layout: "fit",
+items: [
+  {
+    xtype: "cartesian",
+    reference: "chart",
+    insetPadding: "20 10",
+    store: {
+      fields: ["month", "production"],
+      data: [
+	{month: "Janvier", production: 281},
+	{month: "Février", production: 386},
+	{month: "Mars", production: 474},
+	{month: "Avril", production: 468},
+	{month: "Mai", production: 479},
+	{month: "Juin", production: 494},
+	{month: "Juillet", production: 509},
+	{month: "Aout", production: 504},
+	{month: "Septembre", production: 476},
+	{month: "Octobre", production: 386},
+	{month: "Novembre", production: 293},
+	{month: "Décembre", production: 257}
+      ]
+    },
+    axes: [
+      {
+        type: "numeric",
+        position: "left",
+        minimum: 80,
+        title: "Production (Wh/jour) panneau de 100W"
+      },
+      {
+        type: "category",
+        position: "bottom"
+      }
+    ],
+    series: [
+      {
+        type: "bar",
+        xField: "month",
+        yField: "production"
+      }
+    ]
+  }
+]
+```
