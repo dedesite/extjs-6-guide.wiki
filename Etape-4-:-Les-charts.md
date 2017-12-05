@@ -100,3 +100,59 @@ Ext.define("App.store.Photovoltaic", {
     extend: "Ext.data.Store",
     alias: "store.photovoltaic",
 ```
+
+Puis modifiez le fichier `app/view/SolarChart.js` de la sorte : 
+```js
+store: {
+  type: "photovoltaic"
+},
+```
+
+Vous devriez avoir le même comportement.
+
+### Des données triées par ville
+
+Vous l'avez sans doute remarqué, les `charts` aiment bien des données bien formatés. Idéalement un tableau contenant un objet pour chaque élément du graphe (points, barres ou autre), chaque objet contenant les informations nécessaire à  l'affichage du graphique.
+
+Or, ici nous voulons pouvoir spécifier des données formatées autrement, par exemple avec un tableau contenant la production annuel par ville.
+
+Rajouter à votre fichier `app/store/Photovoltaic.js` la propriété suivante : 
+```js
+    rawData: [
+        {
+            city: "Lille",
+            yearProduction: [
+                116,
+                180,
+                301,
+                396,
+                384,
+                389,
+                387,
+                350,
+                329,
+                230,
+                131,
+                107
+            ]
+        },
+        {
+            city: "Marseille",
+            yearProduction: [
+                281,
+                386,
+                474,
+                468,
+                479,
+                494,
+                509,
+                504,
+                476,
+                386,
+                293,
+                257
+            ]
+        }
+    ],
+```
+
