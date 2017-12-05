@@ -196,4 +196,4 @@ Pour changer le panel principal d'un container ayant le layout `card`, on utilis
 
 Pour récupérer le panel dans le controller, il faut avoir définit sa `reference` et ensuite utiliser la fonction [lookupReference](http://docs.sencha.com/extjs/6.5.2/modern/Ext.app.ViewController.html#method-lookupReference).
 
-En fonction de la `reference` du bonton passé en paramètre de `onMenuClicked`, on choisira l'item que l'on voudra mettre en avant.
+En fonction de la `reference` du bouton passé en paramètre de `onMenuClicked`, on choisira l'item que l'on voudra mettre en avant.
