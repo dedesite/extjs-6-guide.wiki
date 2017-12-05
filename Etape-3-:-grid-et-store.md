@@ -179,7 +179,7 @@ Pour écouter sur les événements du bouton (click ou touch), on utilise la pro
 Note : si vous ne souhaitez pas répéter la définition du `handler` pour tous les boutons, il est possible de définir un comportement par défaut pour tous les `items` d'un container de cette manière : 
 ```js
 {
-  default: {
+  defaults: {
     handler: "onMenuClicked"
   }
 }
