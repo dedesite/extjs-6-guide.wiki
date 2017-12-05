@@ -86,3 +86,17 @@ items: [
   }
 ]
 ```
+
+Vous devriez avoir un joli petit graphique.
+
+### Et un vrai store avec plus de données
+
+C'est bien d'afficher ce graphique, mais on aimerait pouvoir saisir la ville que l'on veut et ainsi voir les données du graphique changer de manière dynamique.
+Pour cela, on va créer un store dans lequel on placera nos données et notre graphique le référencera.
+
+Pour commencer, créer un fichier `app/store/Photovoltaic.js` dans lequel vous mettrez le contenu du store décrit plus en rajoutant en début de fichier ce bout de code : 
+```js
+Ext.define("App.store.Photovoltaic", {
+    extend: "Ext.data.Store",
+    alias: "store.photovoltaic",
+```
