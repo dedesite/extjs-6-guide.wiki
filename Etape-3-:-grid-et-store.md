@@ -112,3 +112,32 @@ Ext.define("App.view.BatteryCalculator", {
   ]
 });
 ```
+
+## Création d'une nouvelle vue et navigation dans le menu
+
+L'idée c'est de créer un panel d'admin qui va nous permettre de renseigner la consommation des différents appareils électroménagers.
+
+On va commencer par créer un fichier `app/view/AdminPanel.js` dans lequel on ne met pour l'instant rien : 
+```js
+"use strict";
+
+Ext.define("App.view.AdminPanel", {
+  extend: "Ext.Panel",
+  xtype: "admin",
+  html: "Admin panel"
+});
+```
+
+On souhaite aussi rajouter un bouton dans le menu de notre `Application`, vous devriez y arriver sans aide.
+
+Puis il nous faut un moyen de changer le panel principal de l'application quand on clique sur les boutons du menu.
+
+Nous allons créer pour cela un `ViewController` (voir [la doc à ce sujet](http://docs.sencha.com/extjs/6.5.2/guides/application_architecture/view_controllers.html)) afin de gérer les événements `click` sur chacun des boutons du menu.
+
+Commençons par créer un fichier `app/view/ViewPortController.js` (Notre application étant contenu dans le `viewport` de l'application voir la fonction `launch`) comme suit : 
+```js
+Ext.define("App.view.ViewportController", {
+  extend: "Ext.app.ViewController",
+  alias: "controller.viewport"
+});
+```
