@@ -113,6 +113,22 @@ Ext.define("App.view.BatteryCalculator", {
 });
 ```
 
+On va utiliser le [layout card](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Card.html) comme layout principal de l'application afin de permettre de changer de page principale et pourquoi pas de faire des transitions entre.
+Il faut donc remplacer la définition dans `app/Application.js` par:
+```js
+{
+  xtype: "panel",
+  layout: "card",
+  reference: "mainpanel",
+  flex: 1,
+  items: [
+    {
+      xtype: "batterycalculator" // remarquez que ça prend quand même moins de place :)
+    }
+  ]
+}
+```
+
 ## Création d'une nouvelle vue et navigation dans le menu
 
 L'idée c'est de créer un panel d'admin qui va nous permettre de renseigner la consommation des différents appareils électroménagers.
@@ -130,7 +146,9 @@ Ext.define("App.view.AdminPanel", {
 
 On souhaite aussi rajouter un bouton dans le menu de notre `Application`, vous devriez y arriver sans aide.
 
-Puis il nous faut un moyen de changer le panel principal de l'application quand on clique sur les boutons du menu.
+Rajoutez aussi à votre layout `card` un item de `xtype` `admin`. Il ne sera pas affiché car le layout `card` n'affiche qu'un item à la fois.
+
+Il nous faut donc un moyen de changer le panel principal de l'application quand on clique sur les boutons du menu.
 
 Nous allons créer pour cela un `ViewController` (voir [la doc à ce sujet](http://docs.sencha.com/extjs/6.5.2/guides/application_architecture/view_controllers.html)) afin de gérer les événements `click` sur chacun des boutons du menu.
 
@@ -141,3 +159,37 @@ Ext.define("App.view.ViewportController", {
   alias: "controller.viewport"
 });
 ```
+
+Pour lié la vue de notre application à ce `ViewContoller`, il suffit de définir l'attribut `controller` de cette manière dans `app/Application.js`:
+```js
+  viewport: { // Dans une vue classique, pas besoin de mettre le controller dans viewport
+    controller: "viewport" // correspond à l'alias qu'on a définit dans le ViewController
+  },
+```
+Pour écouter sur les événements du bouton (click ou touch), on utilise la propriété `handler` (à faire sur tous les boutons) : 
+```js
+{
+ xtype: "button",
+ text: "Solaire",
+ reference: "solaire",
+ handler: "onMenuClicked"
+}
+```
+
+Note : si vous ne souhaitez pas répéter la définition du `handler` pour tous les boutons, il est possible de définir un comportement par défaut pour tous les `items` d'un container de cette manière : 
+```js
+{
+  default: {
+    handler: "onMenuClicked"
+  }
+}
+```
+
+Il suffit ensuite de définir un fonction `onMenuClicked` dans notre `ViewController` : 
+```js
+onMenuClicked(btn) {
+  // Ici il faut changer le panel central
+}
+```
+
+Pour l'instant on a encore qu'un contenu type `html` dans notre panel central.
