@@ -201,3 +201,49 @@ En fonction de la `reference` du bouton passé en paramètre de `onMenuClicked`,
 ## La même chose avec un viewModel
 
 Il est possible de faire sans le `viewController` et de faire avec un `viewModel` car le champs [activeItem](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Container.html#cfg-activeItem) est bindable
+
+## Première grid
+
+```js
+Ext.define("App.view.AdminPanel", {
+  extend: "Ext.Panel",
+  xtype: "admin",
+  layout: "vbox",
+  items: [
+    {
+      xtype: "grid",
+      store: [
+        {
+          device: "Frigo",
+          averageConsumption: 300
+        },
+        {
+          device: "Ordinateur",
+          averageConsumption: 100
+        },
+        {
+          device: "Machine à laver",
+          averageConsumption: 3000
+        },
+        {
+          device: "Sèche linge",
+          averageConsumption: 3000
+        },
+        {
+          device: "TV LCD",
+          averageConsumption: 200
+        }
+      ],
+      flex: 1,
+      columns: [
+        { text: "Appareil", dataIndex: "device", width: 200 },
+        {
+          text: "Consommation moyenne",
+          dataIndex: "averageConsumption",
+          width: 250
+        }
+      ]
+    }
+  ]
+});
+```
