@@ -168,3 +168,31 @@ constructor(config) {
   this.setData(goodData);
 }
 ```
+
+### Pouvoir choisir sa ville
+
+Il serait bien de pouvoir sélectionner dans une selectbox la ville que l'on souhaite et voir les données du graphique évoluer non ?
+
+Pour cela, on va rajouter à notre fichier `app/view/SolarChart.js` une toolbar (propriété [tbar](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Panel.html#cfg-tbar) du panel) et mettre dedans un [selectfield](http://docs.sencha.com/extjs/6.5.2/modern/Ext.field.Select.html), on va lui attribuer un `label`, et des options (pour l'instant que 2 villes) : 
+```js
+options: [{ text: "Lille", value: 0 }, { text: "Marseille", value: 1 }],
+```
+
+Il faut ensuite écouter sur l'événement change. La manière la plus simple de faire est de rajouter une propriété listeners : 
+```js
+listeners: {
+  select: "onCityChange"
+}
+```
+
+Il faudra aussi créer un viewController (dans un fichier `app/view/SolarChartController.js` par exemple) et déclarer `onCityChange` dedans. Puis référencer votre controller dans votre vue `controller: "solarchart",`.
+
+Dans le `onCityChange`, récupérer le store de votre graphique en utilisant `lookupReference` puis `getStore` et appeler une fonction `selectCity` sur le store qui prend en paramètre la valeur de l'élément sélectionnée : 
+```js
+onCityChange(selector) {
+  // ... récupération du store ...
+  store.selectCity(selector.getValue());
+}
+```
+
+Il ne vous reste plus qu'a coder `selectCity` qui va appeler formater les `rawData` du store comme il faut en fonction de l'index de la ville sélectionnée et appelé `setData`.
