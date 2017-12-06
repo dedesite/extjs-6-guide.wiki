@@ -158,7 +158,9 @@ Rajouter à votre fichier `app/store/Photovoltaic.js` la propriété suivante :
 
 `rawData` n'est pas une propriété des `charts` et comme vous le voyez les données ne sont pas très bien formatées.
 
-Ce qu'il faudrait faire c'est formater les données du store pour les rendre compatible avec `charts` par exemple dans le constructeur de la classe.
+Ce qu'il faudrait faire c'est formater les données du store pour les rendre compatibles avec `charts` par exemple dans le constructeur de la classe.
+
+Pour l'instant, on se contentera de prendre les données de la première ville (Lille) et on va supprimer `data` vu qu'on veut charger les données dynamiquement.
 
 Rajoutez donc une fonction `constructor` dans votre store et appeler la fonction [setData](http://docs.sencha.com/extjs/6.5.2/modern/Ext.data.Store.html#method-setData) : 
 ```js
