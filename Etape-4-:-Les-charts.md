@@ -195,4 +195,4 @@ onCityChange(selector) {
 }
 ```
 
-Il ne vous reste plus qu'a coder `selectCity` qui va appeler formater les `rawData` du store comme il faut en fonction de l'index de la ville sélectionnée et appelé `setData`.
+Il ne vous reste plus qu'a coder `selectCity` qui va appeler formater les `rawData` du store comme il faut en fonction de l'index de la ville sélectionnée et appeler `setData`.
