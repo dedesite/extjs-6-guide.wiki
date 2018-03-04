@@ -164,7 +164,7 @@ Ensuite, modifier le code de définition des `items` de la sorte :
   nom du champs du `viewModel` :
 
 ```js
-bind: "{nomDuChamps}";
+bind: "{nomDuChamps}",
 ```
 
 * Modifiez la formula pour qu'elle ne prenne plus les `value` des références
