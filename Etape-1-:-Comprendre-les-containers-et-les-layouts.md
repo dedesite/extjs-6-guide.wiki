@@ -1,8 +1,8 @@
 ## Ajouter un joli titre et un menu
 
 Sencha Cmd nous a créé une application minimaliste. C'est bien car cela évite de
-commencer avec trop de fichier et permet de faire ce que l'on veut par la suite,
-mais bon on va pas bien loin avec ça.
+commencer avec trop de fichiers et permet de faire ce que l'on veut par la
+suite, mais bon on va pas bien loin avec ça.
 
 La première chose à faire c'est de créer une classe qui dérive de
 `Ext.Application` afin de spécifier le fonctionnement de notre application.
@@ -18,37 +18,38 @@ Créer ensuite un fichier `Application.js` dedans et mettez ce contenu :
 "use strict";
 
 Ext.define("App.Application", {
-	extend: "Ext.app.Application",
+  extend: "Ext.app.Application",
 
-	name: "App",
+  name: "App",
 
-	requires: ["App.*"],
-	launch() {
-		Ext.Viewport.add({
-			xtype: "panel",
-			header: {
-				title: "La maison autonome"
-			},
-			html: "Hello World!",
-			padding: 20,
-			items: [
-				{
-					xtype: "toolbar",
-					docked: "left",
-					items: [
-						{
-							xtype: "button",
-							text: "Soleil"
-						}
-					]
-				}
-			]
-		});
-	}
+  requires: ["App.*"],
+  launch() {
+    Ext.Viewport.add({
+      xtype: "panel",
+      header: {
+        title: "La maison autonome"
+      },
+      html: "Hello World!",
+      padding: 20,
+      items: [
+        {
+          xtype: "toolbar",
+          docked: "left",
+          items: [
+            {
+              xtype: "button",
+              text: "Soleil"
+            }
+          ]
+        }
+      ]
+    });
+  }
 });
 ```
 
 Maintenant modifier votre fichier `app.js` de cette manière :
+
 ```js
 "use strict";
 /*
@@ -63,7 +64,7 @@ Ext.application({
 
 Ouvrez votre navigateur... ça a tout de suite plus de gueule non ?
 
-## Explication du code 
+## Explication du code
 
 Décorticons ce code ligne par ligne.
 
@@ -74,28 +75,34 @@ Décorticons ce code ligne par ligne.
 C'est une directive spéciale qui permet de préciser au navigateur que l'on veut
 executer notre code javascript en mode "strict", ce qui permet au navigateur de
 faire des optimisations et empêche l'utilisation de fonctions aujourd'hui
-considérées comme dangeureuses, genre `eval`.
-Tout code javascript récent devrait être écrit en mode strict (ou en utilisant les modules ES6 qui sont en [mode strict par défaut](http://exploringjs.com/es6/ch_modules.html#_browsers-scripts-versus-modules)).
-Plus d'info sur le mode strict sur [le site MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
+considérées comme dangeureuses. Tout code javascript récent devrait être écrit
+en mode strict (ou en utilisant les modules ES6 qui sont en
+[mode strict par défaut](http://exploringjs.com/es6/ch_modules.html#_browsers-scripts-versus-modules)).
+Plus d'info sur le mode strict sur
+[le site MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
 
 ### Le modèle objet ExtJs
 
 ```js
 Ext.define("App.Application", {
-	extend: "Ext.app.Application",
+  extend: "Ext.app.Application",
 ```
 
 `Ext.define` est la manière de définir une classe en ExtJs. Et oui, bien que le
 mot clé `class` est arrivé il y a de cela quelques temps dans le monde Js, Ext
 était là bien avant et ils ont créé leur propre implémentation de la
-programmation orientée objet. C'était d'ailleurs très souvent le cas à l'époque et ça l'est encore pour pas mal de frameworks ([emberjs par exemple](https://guides.emberjs.com/v2.16.0/object-model/classes-and-instances/#toc_defining-classes)).
+programmation orientée objet. C'était d'ailleurs très souvent le cas à l'époque
+et ça l'est encore pour pas mal de frameworks
+([emberjs par exemple](https://guides.emberjs.com/v2.16.0/object-model/classes-and-instances/#toc_defining-classes)).
 
-On lui passe une déclaration (sous forme d'un objet javascript) qui contient les différentes propriétés et méthodes de la
-classe ainsi que certaines configurations nécessaires à la création de la classe.
-L'attribut `extend` par exemple permet de préciser la classe mère (plus d'info
+On lui passe une déclaration (sous forme d'un objet javascript) qui contient les
+différentes propriétés et méthodes de la classe ainsi que certaines
+configurations nécessaires à la création de la classe. L'attribut `extend` par
+exemple permet de préciser la classe mère (plus d'info
 [ici](http://docs.sencha.com/extjs/6.5.2/modern/Ext.html#method-define)).
 
-Ils ont aussi inventé leur propre système de module car, bien que cette fonctionnalité existe nativement en javascript, elle est 
+Ils ont aussi inventé leur propre système de module car, bien que cette
+fonctionnalité existe nativement en javascript, elle est
 [très récente](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#Browser_compatibility).
 
 Pour Ext 7, Sencha souhaite évoluer vers un modèle objet plus standard et
@@ -151,28 +158,29 @@ plusieurs éléments, mais qu'un seul sera affiché en même temps.
 
 ```js
 {
-	xtype: "panel",
-	header: {
-		title: "La maison autonome"
-	},
-	html: "Hello World!",
-	padding: 20,
-	items: [
-		{
-			xtype: "toolbar",
-			docked: "left",
-			items: [
-				{
-					xtype: "button",
-					text: "Soleil"
-				}
-			]
-		}
-	]
+  xtype: "panel",
+  header: {
+    title: "La maison autonome"
+  },
+  html: "Hello World!",
+  padding: 20,
+  items: [
+    {
+      xtype: "toolbar",
+      docked: "left",
+      items: [
+        {
+          xtype: "button",
+          text: "Soleil"
+        }
+      ]
+    }
+  ]
 }
 ```
 
-Ici, on décrit le contenu de notre `ViewPort` (voir plus bas pour l'explication de cette notation).
+Ici, on décrit le contenu de notre `ViewPort` (voir plus bas pour l'explication
+de cette notation).
 
 On veut créer un `Panel`, qui est un autre type de `Container`, qui a la
 particularité d'avoir un `header` qui est un élément graphique qui se
@@ -195,10 +203,10 @@ c'était plus pédagogique de décomposer sa création
 
 ```js
 lbar: [
-	{
-		xtype: "button",
-		text: "Soleil"
-	}
+  {
+    xtype: "button",
+    text: "Soleil"
+  }
 ];
 ```
 
@@ -207,26 +215,28 @@ comme un raccourci permettant d'éviter d'écrire `Ext.Panel` par exemple.
 
 ## A propos du système "déclaratif"
 
-ExtJs utilise principalement un système de notation que l'on dit
-"déclaratif", c'est à dire que l'on défini des objets et les interfaces via une
-description (contenue dans un objet javascript) plutôt qu'en appelant
-directement les fonctions de l'API ExtJs.
+ExtJs utilise principalement un système de notation que l'on dit "déclaratif",
+c'est à dire que l'on défini des objets et les interfaces via une description
+(contenue dans un objet javascript) plutôt qu'en appelant directement les
+fonctions de l'API ExtJs.
 
-On pourrait très bien écrire cette interface de cette manière, mais ce n'est pas une pratique répandue :
+On pourrait très bien écrire cette interface de cette manière, mais ce n'est pas
+une pratique répandue :
+
 ```js
-const button = Ext.create('Ext.Button', {
-    text: "Soleil"
+const button = Ext.create("Ext.Button", {
+  text: "Soleil"
 });
 
-const toolbar = Ext.create('Ext.Toolbar', {
-    docked: "left",
-    items: [button]
+const toolbar = Ext.create("Ext.Toolbar", {
+  docked: "left",
+  items: [button]
 });
 
-const mainPanel = Ext.create('Ext.panel.Panel', {
-    title: 'La maison autonome',
-    html: 'Hello World!',
-    items: [toolbar]
+const mainPanel = Ext.create("Ext.panel.Panel", {
+  title: "La maison autonome",
+  html: "Hello World!",
+  items: [toolbar]
 });
 
 Ext.Viewport.add(mainPanel);
@@ -262,8 +272,8 @@ des `<div>` et le `layout` serait les styles `css` appliqués aux `<div>`.
 
 C'est une manière de faire peu commune dans le Web qui est plus héritée des
 frameworks applicatifs comme Swing (Java), ou Qt (C++). Cela permet de
-s'affranchir de tout un tas de soucis liés au html et au css mais rend l'inclusion
-d'éléments Extjs un peu complexe dans un site internet classique.
+s'affranchir de tout un tas de soucis liés au html et au css mais rend
+l'inclusion d'éléments Extjs un peu complexe dans un site internet classique.
 
 Ca tombe bien ExtJs est plutôt fait pour créer des applications métiers plein
 écran. Ca n'aurait pas de sens de coder un blog ou site vitrine avec.
@@ -273,11 +283,16 @@ Ca a aussi le désavantage de rendre le DOM plus complexe car ExtJs crée plus d
 
 ## Faire joujou avec les layouts
 
-Maintenant que l'on sait créer un panel avec des items dedans, on va tout chambouler afin de jouer un peu avec le système de layout d'ExtJs et ainsi comprendre les différentes fonctionnalités de mise en page.
+Maintenant que l'on sait créer un panel avec des items dedans, on va tout
+chambouler afin de jouer un peu avec le système de layout d'ExtJs et ainsi
+comprendre les différentes fonctionnalités de mise en page.
 
-Pour cet exercice, on va modifier le thème par défaut d'ExtJs afin de rendre plus visible les différents panel et de réduire la taille de leur `header` pour pouvoir en mettre plus.
+Pour cet exercice, on va modifier le thème par défaut d'ExtJs afin de rendre
+plus visible les différents panel et de réduire la taille de leur `header` pour
+pouvoir en mettre plus.
 
-La première chose à faire est de créer un fichier `app/Application.scss` dans lequel on met ce contenu :
+La première chose à faire est de créer un fichier `app/Application.scss` dans
+lequel on met ce contenu :
 
 ```css
 $panel-header-background-color: grey;
@@ -288,84 +303,102 @@ $panel-header-line-height: 0px;
 $panel-header-min-height: 0px;
 $panel-header-title-padding: 0px;
 $panel-border-color: red;
-``` 
-Je ne rentrerai pas dans les détails sur ce que fais ce code, on verra les thèmes plus tard.
+```
 
-Ensuite, vous allez modifier, temporairement, votre fichier `app/Application.js` pour enlever la `toolbar`, le `padding` et le contenu `html` de cette manière :
+Je ne rentrerai pas dans les détails sur ce que fais ce code, on verra les
+thèmes plus tard.
+
+Ensuite, vous allez modifier, temporairement, votre fichier `app/Application.js`
+pour enlever la `toolbar`, le `padding` et le contenu `html` de cette manière :
 
 ```js
 Ext.Viewport.add({
-	xtype: "panel",
-	header: {
-		title: "La maison autonome"
-	},
-	items: [
-	]
+  xtype: "panel",
+  header: {
+    title: "La maison autonome"
+  },
+  items: []
 });
 ```
 
-Et à la place, on va rajouter toute sorte de panel avec des layouts spécifiques dedans.
+Et à la place, on va rajouter toute sorte de panel avec des layouts spécifiques
+dedans.
 
-Le but du jeu est d'avoir quelque chose qui ressemble à l'image se trouvant dans `img/layout_game.png`.
+Le but du jeu est d'avoir quelque chose qui ressemble à l'image se trouvant dans
+`img/layout_game.png`.
 
-Pour vous aider, le type de layout utilisé ainsi que l'attribut flex est précisé dans le titre du panel.
+Pour vous aider, le type de layout utilisé ainsi que l'attribut flex est précisé
+dans le titre du panel.
 
 Vous trouverez plus d'information sur les layouts dans la documentation.
-- [Guide sur les layouts et containers](http://docs.sencha.com/extjs/6.5.2/guides/core_concepts/layouts.html) 
-- [Doc API Ext.Container](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Container.html) 
-- [Doc API de Ext.layout.Auto (classe mère de tous les layouts)](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Auto.html)  
-- [Doc API de Ext.layout.Box (utilisée pour les HBox et VBox)](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Box.html)
 
-Pour le premier panel, celui que vous avez déjà, il faudrait donc rajouter l'élément suivant :
+* [Guide sur les layouts et containers](http://docs.sencha.com/extjs/6.5.2/guides/core_concepts/layouts.html)
+* [Doc API Ext.Container](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Container.html)
+* [Doc API de Ext.layout.Auto (classe mère de tous les layouts)](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Auto.html)
+* [Doc API de Ext.layout.Box (utilisée pour les HBox et VBox)](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Box.html)
+
+Pour le premier panel, celui que vous avez déjà, il faudrait donc rajouter
+l'élément suivant :
+
 ```js
 layout: {
-	type: "vbox"
+  type: "vbox"
 },
 ```
 
 Ou tout simplement :
+
 ```js
 layout: "vbox",
 ```
 
-Pour que les bordures s'affichent, il faut aussi rajouter pour tous vos panels ça :
+Pour que les bordures s'affichent, il faut aussi rajouter pour tous vos panels
+ça :
+
 ```js
 border: true,
 ```
 
-Quand il y a écrit `flex`, c'est que l'attribut `flex` a été renseigné de cette manière :
+Quand il y a écrit `flex`, c'est que l'attribut `flex` a été renseigné de cette
+manière :
+
 ```js
 flex: 1, // Il est possible de mettre un autre chiffre
 ```
 
 La propriété `align` se précise dans la déclaration du layout de cette manière :
+
 ```js
 layout: {
-	type: "vbox",
-	align: "center"
+  type: "vbox",
+  align: "center"
 },
 ```
 
-On verra les formulaires plus en détail après, mais voilà comment on défini un champs de formulaire :
+On verra les formulaires plus en détail après, mais voilà comment on défini un
+champs de formulaire :
+
 ```js
 {
-	xtype: "textfield",
-	label: "Last Name"
+  xtype: "textfield",
+  label: "Last Name"
 },
 ```
 
-Enfin, il est possible de définir toute votre interface dans une seule déclaration en précisant les sous-items de cette manière :
+Enfin, il est possible de définir toute votre interface dans une seule
+déclaration en précisant les sous-items de cette manière :
+
 ```js
 items: [{
-	xtype: "panel",
-	...,
-	items: [{
-		xtype: "panel",
-		...,
-		items: [{
-			...
-		}]
-	}]
+  xtype: "panel",
+  ...,
+  items: [{
+    xtype: "panel",
+    ...,
+    items: [{
+      ...
+    }]
+  }]
 }]
 ```
 
