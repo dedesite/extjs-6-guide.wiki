@@ -8,113 +8,11 @@ Jusqu'ici nous avons mis tout notre code d'interface dans la déclaration d'item
 
 On va donc créer un dossier `app/view` dans lequel on mettra toutes les vues spécifiques à notre application.
 
-Ensuite, créez un fichier `app/view/BatteryCalculator.js` dans lequel on va mettre le code d'interface défini dans `app/Application.js` ainsi que le code du viewModel. Le fichier final doit ressembler à ça 
-```js
-"use strict";
-
-Ext.define("App.view.BatteryCalculator", {
-  extend: "Ext.Panel",
-  layout: "vbox",
-  xtype: "batterycalculator",
-  viewModel: {
-    formulas: {
-      updateBatteryNumbers: {
-        bind: {
-          nbWattsHourConsumption: "{nbWattsHourConsumption.value}",
-          nbAutonomyDays: "{nbAutonomyDays.value}",
-          hasInverter: "{hasInverter.checked}",
-          maxBatteryUnloadDepth: "{maxBatteryUnloadDepth.value}",
-          batteryVoltage: "{batteryVoltage.value}",
-          batteryCapacity: "{batteryCapacity.value}"
-        },
-        get(params) {
-          const lineLoss = 0.97; // Appromimation
-          const invertLoss = 0.9;
-          const percent = 100;
-          const totalLoss = params.hasInverter
-            ? invertLoss * lineLoss
-            : lineLoss;
-          const consumptionPerDay = params.nbWattsHourConsumption * totalLoss;
-          const consumptionToCovert = consumptionPerDay * params.nbAutonomyDays;
-          const capacityNeeded =
-            consumptionToCovert / (params.maxBatteryUnloadDepth / percent);
-          const ampHourNeeded = capacityNeeded / params.batteryVoltage;
-          const numBatteryNeeded = Math.ceil(
-            ampHourNeeded / params.batteryCapacity
-          );
-          return numBatteryNeeded;
-        }
-      }
-    }
-  },
-  items: [
-    {
-      xtype: "panel",
-      layout: "form",
-      items: [
-        {
-          xtype: "numberfield",
-          label: "Nombre de W/h consommés /j",
-          reference: "nbWattsHourConsumption",
-          width: 400,
-          value: 200,
-          minValue: 0,
-          maxValue: 50000
-        },
-        {
-          xtype: "numberfield",
-          label: "Nb. de jours d'autonomie",
-          reference: "nbAutonomyDays",
-          width: 400,
-          value: 3,
-          minValue: 1,
-          maxValue: 6
-        },
-        {
-          xtype: "checkboxfield",
-          label: "Utilisation d'un onduleur ?",
-          reference: "hasInverter"
-        },
-        {
-          xtype: "numberfield",
-          label: "Profondeur maximale de décharge des batteries",
-          reference: "maxBatteryUnloadDepth",
-          value: 50,
-          minValue: 0,
-          maxValue: 90
-        },
-        {
-          xtype: "spinnerfield",
-          label: "Voltage des batteries",
-          reference: "batteryVoltage",
-          value: 12,
-          minValue: 6,
-          maxValue: 24,
-          stepValue: 6
-        },
-        {
-          xtype: "numberfield",
-          label: "Capacité des batteries en Ah",
-          reference: "batteryCapacity",
-          value: "100",
-          minValue: 10,
-          maxValue: 1000
-        }
-      ]
-    },
-    {
-      xtype: "label",
-      bind: {
-        html:
-          "<strong>Nombre de batteries nécessaires : {updateBatteryNumbers}</strong>"
-      }
-    }
-  ]
-});
-```
+Ensuite, créez un fichier `app/view/BatteryCalculator.js` dans lequel on va mettre le code d'interface défini dans `app/Application.js` ainsi que le code du viewModel. 
 
 On va utiliser le [layout card](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Card.html) comme layout principal de l'application afin de permettre de changer de page principale et pourquoi pas de faire des transitions entre.
 Il faut donc remplacer la définition dans `app/Application.js` par:
+
 ```js
 {
   xtype: "panel",
@@ -167,6 +65,7 @@ Pour lié la vue de notre application à ce `ViewContoller`, il suffit de défin
   },
 ```
 Pour écouter sur les événements du bouton (click ou touch), on utilise la propriété `handler` (à faire sur tous les boutons) : 
+
 ```js
 {
  xtype: "button",
@@ -177,6 +76,7 @@ Pour écouter sur les événements du bouton (click ou touch), on utilise la pro
 ```
 
 Note : si vous ne souhaitez pas répéter la définition du `handler` pour tous les boutons, il est possible de définir un comportement par défaut pour tous les `items` d'un container de cette manière : 
+
 ```js
 {
   defaults: {
@@ -186,6 +86,7 @@ Note : si vous ne souhaitez pas répéter la définition du `handler` pour tous 
 ```
 
 Il suffit ensuite de définir un fonction `onMenuClicked` dans notre `ViewController` : 
+
 ```js
 onMenuClicked(btn) {
   // Ici il faut changer le panel central
@@ -198,11 +99,13 @@ Pour récupérer le panel dans le controller, il faut avoir définit sa `referen
 
 En fonction de la `reference` du bouton passé en paramètre de `onMenuClicked`, on choisira l'item que l'on voudra mettre en avant.
 
-## La même chose avec un viewModel
-
-Il est possible de faire sans le `viewController` et de faire avec un `viewModel` car le champs [activeItem](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Container.html#cfg-activeItem) est bindable
-
 ## Première grid
+
+Maintenant que l'on doit pouvoir afficher le contenu d'`AdminPanel` en cliquant
+sur le bouton, créons notre première grille !
+
+Notez que j'ai créer pour l'instant un `store` dans lequel j'ai mis des données
+statiques.
 
 ```js
 Ext.define("App.view.AdminPanel", {
@@ -248,7 +151,7 @@ Ext.define("App.view.AdminPanel", {
 });
 ```
 
-### Créer un store
+### Créer un store à part
 
 Créer un fichier `app/store/Devices.js` dans lequel on met le contenu du store de la grid.
 
@@ -282,14 +185,24 @@ Ext.define("App.store.Devices", {
 });
 ```
 
-Modifier `app/view/AdminPanel` de la sorte : 
+Modifier `app/view/AdminPanel.js` de la sorte : 
+
 ```js
 store: {
   type: "devices"
 }
 ```
 
-Pour créer un bouton avec un icone (voir [ici](http://fontawesome.io/cheatsheet/) pour la liste des icones) : 
+## Ajout d'appareil
+
+Il serait bien de pouvoir rajouter des appareils à cette liste.
+
+Pour ce faire, rajoutez au dessus de la `grid` une `hbox` qui contient 2 champs et un bouton : 
+* Un champs texte qui contiendra le nom de l'appareil
+* Un champs de type `number` qui contiendra sa consommation moyenne
+* Un bouton d'ajout
+
+Code pour créer un bouton avec un icône (voir [ici](http://fontawesome.io/cheatsheet/) pour la liste des icones) : 
 ```js
 {
   xtype: "button",
@@ -297,3 +210,57 @@ Pour créer un bouton avec un icone (voir [ici](http://fontawesome.io/cheatsheet
   text: "Ajouter"
 }
 ```
+La valeur des champs doit être gérer par un `viewModel` comme on a fait dans l'étape précédente.
+
+### ViewController
+
+Afin de gérer les événements de la vue, créez un `ViewController` nommé `App.view.AdminPanelController` et relié le à la vue comme on fait précédemment.
+
+Ensuite rajoutez un `handler` sur le bouton qui appelera une fonction du `ViewController` et qui ajoutera les données du formulaire dans le store de la grille.
+
+Pour ce faire, vous aurez besoin de plusieurs fonctions : 
+* [component.getViewModel](http://docs.sencha.com/extjs/6.5.3/modern/Ext.Component.html#method-getViewModel)
+* [viewController.lookup](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewController.html#method-lookup)
+* [grid.getStore](http://docs.sencha.com/extjs/6.5.3/modern/Ext.grid.Grid.html#method-getStore)
+* [store.add](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-add)
+* [store.save](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-save)
+* [viewModel.set](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewModel.html#method-set)
+
+A vous de jouer !
+
+## Suppression d'appareil
+
+Maintenant qu'on a fait l'ajout, il faut pouvoir les supprimer.
+
+On va rajouter une colonne dans notre grille qui contiendra des `tools` qu'on représentera pas une icone.
+
+Code de la colonne à rajouter : 
+
+```js
+        {
+          width: 70,
+          cell: {
+            tools: {
+              remove: {
+                iconCls: "x-fa fa-remove red",
+                handler: "onRemove",
+                weight: 1
+              }
+            }
+          }
+        }
+```
+
+Voici la signature du handler : 
+
+```js
+onRemove(grid, info)
+```
+
+Pour récupérer le record concerné, il suffit de faire un : 
+
+```js
+info.record
+```
+
+Je vous laisse coder la fonction `onRemove`.
