@@ -164,9 +164,12 @@ Pour l'instant, on se contentera de prendre les données de la première ville (
 
 Rajoutez donc une fonction `constructor` dans votre store et appeler la fonction [setData](http://docs.sencha.com/extjs/6.5.2/modern/Ext.data.Store.html#method-setData) : 
 ```js
-constructor(config) {
-  this.callParent([config]); // très important
-  // Formatter rawData comme il faut
+constructor(...args) {
+  // remplace le callParent (incompatible avec strict mode)
+  App.store.Photovoltaic.superclass.constructor.apply(this, args);
+
+  // Faire sa tambouille ici pour formater correctement les données...
+
   this.setData(goodData);
 }
 ```
