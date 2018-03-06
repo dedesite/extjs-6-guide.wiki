@@ -8,14 +8,19 @@ production qui sont ESLint et prettier.
 
 ## Étapes
 
-* Installez Sencha Cmd (à [télécharger ici](https://www.sencha.com/products/extjs/cmd-download/))
+* Installez Sehttps://www.sencha.com/products/extjs/cmd-download/ncha Cmd (à [télécharger ici](https://www.sencha.com/products/extjs/cmd-download/))
 * Copiez le sdk extjs dans un répertoire comme cela
   `C:\Users\Myname\sencha-sdks\ext-6.5.3`
-* Configurer sencha cmd afin qu'il sache où trouver le SDK `sencha config --prop
-  sencha.sdk.path=C:\Users\Me\sencha-sdks --save`
+* Configurer sencha cmd afin qu'il sache où trouver le SDK : 
+
+`sencha config --prop sencha.sdk.path=C:\Users\Me\sencha-sdks --save`
 * Allez dans le répertoire de l'application
-* Créez votre application : `sencha app init --ext@6.5.3 --modern App`
-* Lancez votre application : `sencha app watch`
+* Créez votre application : 
+
+`sencha app init --ext@6.5.3 --modern App`
+* Lancez votre application : 
+
+`sencha app watch`
 * Configurez votre éditeur de texte avec prettier :
   * `npm install -g prettier`
   * installer le bon plugin pour votre éditeur
