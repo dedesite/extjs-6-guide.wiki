@@ -8,7 +8,7 @@ production qui sont ESLint et prettier.
 
 ## Étapes
 
-* Installez Sencha Cmd (à [télécharger ici]())
+* Installez Sencha Cmd (à [télécharger ici](https://www.sencha.com/products/extjs/cmd-download/))
 * Copiez le sdk extjs dans un répertoire comme cela
   `C:\Users\Myname\sencha-sdks\ext-6.5.3`
 * Configurer sencha cmd afin qu'il sache où trouver le SDK `sencha config --prop
