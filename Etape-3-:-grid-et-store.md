@@ -219,12 +219,12 @@ Afin de gérer les événements de la vue, créez un `ViewController` nommé `Ap
 Ensuite rajoutez un `handler` sur le bouton qui appelera une fonction du `ViewController` et qui ajoutera les données du formulaire dans le store de la grille.
 
 Pour ce faire, vous aurez besoin de plusieurs fonctions : 
-* [component.getViewModel](http://docs.sencha.com/extjs/6.5.3/modern/Ext.Component.html#method-getViewModel)
+* [component.getViewModel](http://docs.sencha.com/extjs/6.5.3/modern/Ext.Component.html#method-getViewModel) si vous avez stocké les données du formulaire dans un `viewModel`, sinon vous pouvez récupérer les valeurs des champs un `getValue`.
 * [viewController.lookup](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewController.html#method-lookup)
 * [grid.getStore](http://docs.sencha.com/extjs/6.5.3/modern/Ext.grid.Grid.html#method-getStore)
 * [store.add](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-add)
 * [store.save](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-save)
-* [viewModel.set](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewModel.html#method-set)
+* [viewModel.set](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewModel.html#method-set) si vous avez utilisé un `viewModel`, sinon `setValue`.
 
 A vous de jouer !
 
