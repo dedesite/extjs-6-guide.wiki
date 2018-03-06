@@ -324,8 +324,7 @@ Ext.Viewport.add({
 Et à la place, on va rajouter toute sorte de panel avec des layouts spécifiques
 dedans.
 
-Le but du jeu est d'avoir quelque chose qui ressemble à l'image se trouvant dans
-`img/layout_game.png`.
+Le but du jeu est d'avoir quelque chose qui ressemble [cette image](img/layout_game.png).
 
 Pour vous aider, le type de layout utilisé ainsi que l'attribut flex est précisé
 dans le titre du panel.
