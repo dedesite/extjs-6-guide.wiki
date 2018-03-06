@@ -174,4 +174,4 @@ Tout devrait fonctionner comme avant.
 
 ### Dans un `Model`
 
-Une autre manière de faire est d'utiliser les champs [`calculate`](docs.sencha.com/extjs/6.5.3/modern/Ext.data.field.Field.html#cfg-calculate) d'un `Model` et de référencer le `record` dans le `viewModel`.
+Une autre manière de faire est d'utiliser les champs [`calculate`](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.field.Field.html#cfg-calculate) d'un `Model` et de référencer le `record` dans le `viewModel`.
