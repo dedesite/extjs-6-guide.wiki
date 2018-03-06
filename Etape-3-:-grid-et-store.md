@@ -93,7 +93,7 @@ onMenuClicked(btn) {
 }
 ```
 
-Pour changer le panel principal d'un container ayant le layout `card`, on utilise la fonction [setActiveItem](file:///home/dede/Projects/Formations/ExtJS/docs/extjs/6.5.2/modern/Ext.Container.html#method-setActiveItem)
+Pour changer le panel principal d'un container ayant le layout `card`, on utilise la fonction [setActiveItem](http://docs.sencha.com/extjs/6.5.2/modern/Ext.Container.html#method-setActiveItem)
 
 Pour récupérer le panel dans le controller, il faut avoir définit sa `reference` et ensuite utiliser la fonction [lookupReference](http://docs.sencha.com/extjs/6.5.2/modern/Ext.app.ViewController.html#method-lookupReference).
 
