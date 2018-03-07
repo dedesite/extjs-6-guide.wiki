@@ -23,6 +23,8 @@ Modifiez le store des `Devices` pour qu'il utilise un [proxy](http://docs.sencha
 * sur l'url définie dans `index.js`
 * avec l'option `writeAllFields` à `true`
 
+Un [exemple dans la doc ExtJs](http://docs.sencha.com/extjs/6.5.3/guides/core_concepts/data_package.html#core_concepts-_-data_package_-_creating_a_model)
+
 # Rajouter des filtres
 
 Vous pouvez jouer avec les filtres sur le store de la grille.
