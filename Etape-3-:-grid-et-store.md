@@ -223,7 +223,7 @@ Pour ce faire, vous aurez besoin de plusieurs fonctions :
 * [viewController.lookup](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewController.html#method-lookup)
 * [grid.getStore](http://docs.sencha.com/extjs/6.5.3/modern/Ext.grid.Grid.html#method-getStore)
 * [store.add](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-add)
-* [store.save](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-save)
+* [store.sync](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.Store.html#method-sync)
 * [viewModel.set](http://docs.sencha.com/extjs/6.5.3/modern/Ext.app.ViewModel.html#method-set) si vous avez utilisé un `viewModel`, sinon `setValue`.
 
 A vous de jouer !
