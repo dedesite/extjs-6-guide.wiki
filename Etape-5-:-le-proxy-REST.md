@@ -18,7 +18,11 @@ On utilisera toujours `sencha app watch` mais sans le serveur web :
 
 ## Rajouter le proxy
 
-Modifiez le store des `Devices` pour qu'il utilise un proxy : 
+Modifiez le store des `Devices` pour qu'il utilise un [proxy](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.proxy.Proxy.html) : 
 * de type 'rest'
 * sur l'url définie dans `index.js`
 * avec l'option `writeAllFields` à `true`
+
+# Rajouter des filtres
+
+Vous pouvez jouer avec les filtres sur le store de la grille.
