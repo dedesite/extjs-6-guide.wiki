@@ -264,3 +264,11 @@ info.record
 ```
 
 Je vous laisse coder la fonction `onRemove`.
+
+## Ajouter des routes
+
+En vous inspirant de : 
+* L'application d'exemple [Coworkee](https://github.com/sencha-extjs-examples/Coworkee/blob/master/client/app/view/main/MainController.js)
+* Et de la [super documentation](http://docs.sencha.com/extjs/6.5.3/guides/application_architecture/router.html)
+
+Implémentez une route pour chaque entrée de menu.
