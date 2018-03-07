@@ -104,7 +104,7 @@ En fonction de la `reference` du bouton passé en paramètre de `onMenuClicked`,
 Maintenant que l'on doit pouvoir afficher le contenu d'`AdminPanel` en cliquant
 sur le bouton, créons notre première grille !
 
-Notez que j'ai créer pour l'instant un `store` dans lequel j'ai mis des données
+Notez que j'ai créé pour l'instant un `store` dans lequel j'ai mis des données
 statiques.
 
 ```js
