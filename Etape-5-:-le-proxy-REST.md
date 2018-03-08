@@ -27,4 +27,6 @@ Un [exemple dans la doc ExtJs](http://docs.sencha.com/extjs/6.5.3/guides/core_co
 
 # Rajouter des filtres
 
-Vous pouvez jouer avec les filtres sur le store de la grille.
+Placez un champs de recherche dans le panel d'admin et appliquez un filtre sur le store de la grille avec la valeur de celui-ci.
+
+Doc sur les filtres [ici](http://docs.sencha.com/extjs/6.5.3/modern/Ext.data.AbstractStore.html#cfg-filters) et [la](http://docs.sencha.com/extjs/6.5.3/modern/Ext.util.Filter.html)
