@@ -12,7 +12,8 @@ Ensuite, créez un fichier `app/view/BatteryCalculator.js`.
 
 Créez dedans une classe via `Ext.define` qui hérite de `Ext.Panel` dans lequel on va mettre : 
 * le code d'interface défini dans `app/Application.js`, sauf la toolbar et le menu
-* ainsi que le code du viewModel. 
+* ainsi que le code du viewModel.
+* Donner lui le xtype `batterycalculator`
 
 On va utiliser le [layout card](http://docs.sencha.com/extjs/6.5.2/modern/Ext.layout.Card.html) comme layout principal de l'application afin de permettre de changer de page principale et pourquoi pas de faire des transitions entre.
 Il faut donc remplacer la définition dans `app/Application.js` par:
