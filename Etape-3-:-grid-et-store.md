@@ -219,7 +219,7 @@ La valeur des champs doit être gérer par un `viewModel` comme on a fait dans l
 
 ### ViewController
 
-Afin de gérer les événements de la vue, créez un `ViewController` nommé `App.view.AdminPanelController` et relié le à la vue comme on fait précédemment.
+Afin de gérer les événements de la vue, créez un `ViewController` nommé `App.view.AdminPanelController` et relié le à la vue comme on a fait précédemment.
 
 Ensuite rajoutez un `handler` sur le bouton qui appelera une fonction du `ViewController` et qui ajoutera les données du formulaire dans le store de la grille.
 
