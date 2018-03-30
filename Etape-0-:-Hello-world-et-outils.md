@@ -15,7 +15,7 @@ production qui sont ESLint et prettier.
 * Configurer sencha cmd afin qu'il sache où trouver le SDK : 
 
 `sencha config --prop sencha.sdk.path=C:\Users\Myname\sencha-sdks --save`
-* Allez dans le répertoire de l'application
+* Allez dans le répertoire dans lequel vous voulez créer votre application
 * Créez votre application : 
 
 `sencha app init --ext@6.5.3 --modern App`
